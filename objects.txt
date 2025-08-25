@@ -1,0 +1,122 @@
+# 1-What is an object in ?
+An object is a collection of key-value pairs 
+that can contain various data types, such as numbers,
+strings, booleans, arrays, functions,and even other objects.
+Example:
+const person = {
+  name: 'John',
+  age: 30
+};
+
+#2 How is an object different from a class?
+- Class: A template for creating objects (defined using class keyword).
+- Object: An instance of a class, with its own properties and methods (created using new keyword).
+
+Example:
+class Person {
+  // class definition
+}
+
+const john = new Person();
+// john is an object, an instance of Person class
+
+#3How do you create an object in your language?
+1. Object Literal:
+const person = {
+  name: 'John',
+  age: 30
+};
+
+2. New Object():
+const person = new Object();
+person.name = 'John';
+person.age = 30;
+
+3. Constructor Function:
+function Person(name, age) {
+  this.name = name;
+  this.age = age;
+}
+const person = new Person('John', 30);
+
+4. Object.create():
+const person = Object.create({});
+person.name = 'John';
+person.age = 30;
+
+#4What are object properties and methods?
+ Object Properties: These are the values associated with an object, such as variables, constants, or other objects.
+
+- Object Methods: These are the functions that belong to an object, which can be used to perform actions or operations on the object or its properties.
+
+Example:
+const person = {
+  // Properties
+  name: 'John',
+  age: 30,
+
+  // Methods
+  greet: function() {
+    console.log(`Hello, my name is ${this.name}!`);
+  }
+};
+
+#5-How do you access object properties (dot vs bracket notation)?
+1. Dot Notation: object.property (e.g., person.name)
+2. Bracket Notation: object['property'] (e.g., person['name'])
+Both notations can be used to access properties, but:
+- Dot notation is more concise and readable.
+- Bracket notation is useful when the property name is dynamic or contains special characters.
+
+#6-What is the difference between primitive types and objects?
+In JavaScript:
+
+Primitive Types:
+
+1. Numbers
+2. Strings
+3. Booleans
+4. Null
+5. Undefined
+6. Symbols (ES6+)
+
+Objects:
+
+1. Arrays
+2. Functions
+3. Custom objects (e.g., { name: 'John' })
+4. Built-in objects (e.g., Date, Math)
+
+Key differences:
+
+1. Immutability: Primitive types are immutable, while objects are mutable.
+2. Memory allocation: Primitive types are stored in a single memory location, while objects are stored as references to multiple memory locations.
+3. Comparison: Primitive types are compared by value, while objects are compared by reference.
+
+#7-Can you add or remove properties from an object dynamically and how?
+
+Adding properties:
+
+1. Dot notation: object.newProperty = value;
+2. Bracket notation: object['newProperty'] = value;
+
+Removing properties:
+
+1. Delete operator: delete object.property;
+
+Example:
+
+const person = {
+  name: 'John',
+  age: 30
+};
+
+// Add property
+person.occupation = 'Developer';
+
+// Remove property
+delete person.age;
+
+console.log(person);
+// Output: { name: 'John', occupation: 'Developer' }
+
